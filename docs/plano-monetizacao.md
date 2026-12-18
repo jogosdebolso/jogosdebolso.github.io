@@ -1,5 +1,7 @@
 # Plano de monetização: Jogos de Bolso (Rastro Estelar e catálogo)
 
+> **Cancelado em 18/12/2026:** o João decidiu não monetizar os jogos (sem SDK de anúncios, Pix de doação nem itch.io pago). Arquivo mantido só como histórico.
+
 > Preparado pelo Claude em 14/11/2026 (tarefa `gamedev-monetizacao`, projeto game-dev). **Proposta para o João decidir; nada foi implementado nem publicado.** Números de mercado vêm de guias de terceiros e mudam: conferir nos termos oficiais antes de decidir.
 
 ## 1. Onde estamos (fatos do repositório)
