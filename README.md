@@ -18,28 +18,17 @@ npm run dev
 ```
 
 Abra o endereço exibido pelo Vite e selecione **Jogar agora** no catálogo.
-Na tela de início, selecione **Começar missão** ou pressione Enter/Espaço.
-Pilote a nave por trás com **WASD** ou as **setas**, atravesse o campo de
-asteroides que surgem no horizonte em várias direções e enfrente naves inimigas.
-Os pilotos inimigos manobram, param por instantes diante da nave e podem fugir
-pela lateral ou continuar descendo.
-Nas fases sem buracos negros, pequenas estrelas surgem em diferentes pontos do
-horizonte e seguem em várias direções; algumas deixam rastros sutis enquanto
-crescem para reforçar a sensação de avanço.
-Segure **Espaço** para atirar: os disparos encolhem e desaparecem ao alcançar o
-horizonte, destruindo inimigos e asteroides no caminho. Você tem três vidas;
-obstáculos comuns deixam de colidir com a nave quando ultrapassam 100% de escala,
-mas chefes continuam perigosos. As naves inimigas não usam transparência nem
-contornos externos; a profundidade é indicada por variações de tom. Após perder
-as vidas, use **Jogar novamente** (ou Enter/Espaço) na tela de game over.
-Cada fase inclui
-setores e ondas de inimigos próprios que culminam em um chefe; derrotá-lo libera
-a próxima fase. A campanha percorre sete ambientes: Cinturão de Órion,
-Nebulosa Carmesim, Abismo de Titã, Coroa Solar, Pilares de Carina, Horizonte
-de Cygnus e a órbita do horizonte de eventos do buraco negro. O botão **Catálogo**
-retorna à página inicial.
-O protótipo também pode ser aberto diretamente pela rota
-`#/jogos/rastro-estelar`, que pode ser compartilhada ou recarregada.
+Cada jogo também abre direto pela rota `#/jogos/<id>` (por exemplo,
+`#/jogos/rastro-estelar`), que pode ser compartilhada ou recarregada.
+
+## Jogos
+
+- **Rastro Estelar** (nave vista por trás, 7 fases com chefes): WASD ou setas
+  para pilotar, **Espaço** para atirar, três vidas; Enter/Espaço reinicia no
+  game over. Detalhes de gameplay e decisões: `.github/project-memory.md`.
+- **Bosque das Lanternas** (coleta cronometrada) e **Salto das Nuvens**
+  (plataforma, 5 fases): protótipos menores.
+- O botão **Catálogo** volta à página inicial.
 
 ## Comandos
 
@@ -54,43 +43,19 @@ npm run preview    # visualiza a build localmente
 
 ```text
 src/
-  game/
-    bosque-das-lanternas/
-      ForestScene.ts
-    config.ts
-    rastro-estelar/
-      RastroEstelarScene.ts
-      game.json
-      gameConfig.ts
-      levelConfig.ts
-      levels/
-        level-1.json
-        level-2.json
-        level-3.json
-        level-4.json
-        level-5.json
-        level-6.json
-        level-7.json
-      constants.ts
-      types.ts
-      components/
-        PlayerShip.ts
-        ShipTextures.ts
-        SpaceBackground.ts
-  main.ts
+  main.ts            catálogo e rotas
   style.css
-index.html
-vite.config.ts
+  game/
+    config.ts
+    rastro-estelar/  RastroEstelarScene.ts, game.json, levels/level-N.json,
+                     levelConfig.ts, components/
+    platform/        Salto das Nuvens (mesma ideia: game.json + levels/)
+    bosque-das-lanternas/
+public/              imagens e áudio
 ```
 
-Cada jogo tem sua própria pasta em `src/game/`: **Bosque das Lanternas** em
-`bosque-das-lanternas/`, **Rastro Estelar** em `rastro-estelar/` e
-**Salto das Nuvens** em `platform/`. Parâmetros globais de jogador,
-trajetórias, armas e colisões de Rastro Estelar estão em `game.json`;
-`levels/level-N.json` contém cenário, formações iniciais, variantes e marcos,
-ondas e chefe da fase. `levelConfig.ts` valida esses dados e `components/`
-reúne os elementos visuais.
-Coloque recursos estáticos, como imagens e áudio, em `public/`.
+Em cada jogo, `game.json` guarda os parâmetros globais, `levels/level-N.json`
+guarda cenário, ondas e chefe, e `levelConfig.ts` valida esses dados.
 
 Cada jogo é importado somente quando sua rota é aberta. Isso mantém o catálogo
 e os outros jogos isolados de falhas de compilação e atualizações HMR de uma
@@ -106,3 +71,7 @@ As personalizações compartilhadas do projeto ficam em `.github/`:
   das sessões pelo hook em `.github/hooks/`.
 - `skills/phaser-game-development/SKILL.md`: fluxo especializado para tarefas
   de gameplay com Phaser.
+
+## Documentos
+
+- `docs/plano-monetizacao.md`: **cancelado em 18/12/2026** (sem monetização); só histórico.
